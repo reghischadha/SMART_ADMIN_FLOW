@@ -8,21 +8,72 @@ DATA_FILE = Path(__file__).parent / "SMART_ADMIN_FLOW_DATA.csv"
 
 st.markdown("""
 <style>
-.stApp{background:linear-gradient(135deg,#0b1428 0%,#142544 55%,#102e45 100%);color:#f4f7fc}
-[data-testid="stHeader"]{background:transparent}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#132542,#0d1a30);border-right:1px solid #28516c}
-[data-testid="stSidebar"] *{color:#f4f7fc!important}
-h1,h2,h3{color:#f4f7fc!important}
-p,label{color:#c5d2e5}
-.hero{background:linear-gradient(110deg,#1d3a63,#176477);border:1px solid #397e91;border-radius:18px;padding:24px 28px;margin-bottom:22px;box-shadow:0 10px 28px #0005}
-.hero h1{margin:0;font-size:2.1rem}.hero p{margin:7px 0 0;color:#dceaf7}
-div[data-testid="stMetric"]{background:linear-gradient(145deg,#20395f,#192e4e);border:1px solid #397e91;padding:16px;border-radius:15px;box-shadow:0 7px 18px #0004}
-div[data-testid="stMetricLabel"]{color:#bbd0e8!important}div[data-testid="stMetricValue"]{color:white!important}
-div[data-testid="stSelectbox"]>label,div[data-testid="stSlider"]>label{color:#eaf2fc!important;font-weight:600}
-.stSelectbox div[data-baseweb="select"]>div{background:#20395f;border-color:#42658e;color:white;border-radius:9px}
-.stButton>button,.stDownloadButton>button{background:linear-gradient(90deg,#25afc2,#397de0);color:white;border:0;border-radius:10px;font-weight:700}
-.block-container{padding-top:1.6rem;padding-bottom:2rem}
-hr{border-color:#385779}
+:root {
+  --ink: #263746;
+  --muted: #667784;
+  --accent: #278C86;
+  --accent-dark: #216F6B;
+  --line: #DCE4E7;
+  --surface: #FFFFFF;
+  --canvas: #F3F6F5;
+}
+.stApp {
+  background: #F3F6F5;
+  color: var(--ink);
+}
+[data-testid="stHeader"] { background: rgba(243,246,245,.92); }
+[data-testid="stSidebar"] {
+  background: #E9EFED;
+  border-right: 1px solid #D6E0DC;
+}
+[data-testid="stSidebar"] * { color: #2D4148 !important; }
+h1, h2, h3, h4 { color: #263746 !important; }
+p, label, .stCaption { color: #64747D; }
+.hero {
+  background: linear-gradient(110deg, #FFFFFF 0%, #E8F1EF 100%);
+  border: 1px solid #D6E3DF;
+  border-left: 6px solid #278C86;
+  border-radius: 15px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 18px rgba(34,61,59,.06);
+}
+.hero h1 { margin: 0; color: #243B43 !important; font-size: 2.05rem; letter-spacing: .2px; }
+.hero p { margin: 7px 0 0; color: #61747A; }
+div[data-testid="stMetric"] {
+  background: #FFFFFF;
+  border: 1px solid #DCE5E2;
+  border-top: 3px solid #278C86;
+  padding: 16px 18px;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(35,62,58,.05);
+}
+div[data-testid="stMetricLabel"] { color: #667780 !important; }
+div[data-testid="stMetricValue"] { color: #263D46 !important; }
+div[data-testid="stMetricDelta"] { color: #278C86 !important; }
+div[data-testid="stSelectbox"] > label,
+div[data-testid="stSlider"] > label { color: #344B52 !important; font-weight: 650; }
+.stSelectbox div[data-baseweb="select"] > div {
+  background: #FFFFFF;
+  border: 1px solid #CBD8D5;
+  color: #263D46;
+  border-radius: 8px;
+}
+.stButton > button, .stDownloadButton > button {
+  background: #278C86;
+  color: #FFFFFF;
+  border: 1px solid #278C86;
+  border-radius: 9px;
+  font-weight: 650;
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+  background: #216F6B;
+  border-color: #216F6B;
+  color: #FFFFFF;
+}
+.block-container { padding-top: 1.55rem; padding-bottom: 2rem; }
+hr { border-color: #DCE4E1; }
+[data-testid="stDataFrame"] { border: 1px solid #DCE5E2; border-radius: 10px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -93,8 +144,8 @@ if filtered.empty:
     st.warning("Aucune demande ne correspond aux filtres. Choisissez « Toutes » ou élargissez la durée.")
     st.stop()
 
-template = "plotly_dark"
-transparent = "rgba(0,0,0,0)"
+template = "plotly_white"
+transparent = "#FFFFFF"
 palette = ["#39C6D8","#5687F5","#F2B84B","#7BD6A7","#B58AF5","#F28C8C","#65B8E8"]
 
 left,right = st.columns(2)
@@ -102,19 +153,21 @@ with left:
     st.markdown("### 📚 Types de réclamations les plus fréquents")
     d = filtered.complaint_type.value_counts().head(10).rename_axis("Type").reset_index(name="Nombre")
     fig = px.bar(d,x="Nombre",y="Type",orientation="h",color="Nombre",
-                 color_continuous_scale=["#245a83","#39c6d8"],template=template,
+                 color_continuous_scale=["#B9DCD6","#278C86"],template=template,
                  title="Top 10 des types de réclamations")
     fig.update_layout(yaxis={"categoryorder":"total ascending"},paper_bgcolor=transparent,
-                      plot_bgcolor=transparent,font_color="#eaf2fc",coloraxis_showscale=False)
+                      plot_bgcolor=transparent,font_color="#344B52",coloraxis_showscale=False,
+                      xaxis=dict(showgrid=True, gridcolor="#E7ECEA"))
     st.plotly_chart(fig,use_container_width=True)
 with right:
     st.markdown("### 🏢 Demandes par agence")
     d = filtered.agency_name.value_counts().head(10).rename_axis("Agence").reset_index(name="Nombre")
     fig = px.bar(d,x="Nombre",y="Agence",orientation="h",color="Nombre",
-                 color_continuous_scale=["#284b86","#f2b84b"],template=template,
+                 color_continuous_scale=["#D5E6E1","#C28B43"],template=template,
                  title="Top 10 des agences")
     fig.update_layout(yaxis={"categoryorder":"total ascending"},paper_bgcolor=transparent,
-                      plot_bgcolor=transparent,font_color="#eaf2fc",coloraxis_showscale=False)
+                      plot_bgcolor=transparent,font_color="#344B52",coloraxis_showscale=False,
+                      xaxis=dict(showgrid=True, gridcolor="#E7ECEA"))
     st.plotly_chart(fig,use_container_width=True)
 
 left,right = st.columns(2)
@@ -123,17 +176,17 @@ with left:
     fig = px.histogram(filtered,x="processing_hours",nbins=35,
                        labels={"processing_hours":"Durée (heures)"},
                        title="Distribution des délais de traitement",
-                       template=template,color_discrete_sequence=["#39C6D8"])
-    fig.update_layout(paper_bgcolor=transparent,plot_bgcolor=transparent,font_color="#eaf2fc")
+                       template=template,color_discrete_sequence=["#278C86"])
+    fig.update_layout(paper_bgcolor=transparent,plot_bgcolor=transparent,font_color="#344B52", xaxis=dict(showgrid=True, gridcolor="#E7ECEA"), yaxis=dict(showgrid=True, gridcolor="#E7ECEA"))
     st.plotly_chart(fig,use_container_width=True)
 with right:
     st.markdown("### 🗺️ Durée selon le borough")
     fig = px.box(filtered,x="borough",y="processing_hours",
                  labels={"borough":"Borough","processing_hours":"Durée (heures)"},
                  title="Comparaison des durées par borough",template=template,
-                 color="borough",color_discrete_sequence=palette)
-    fig.update_layout(paper_bgcolor=transparent,plot_bgcolor=transparent,font_color="#eaf2fc",
-                      showlegend=False,xaxis_tickangle=-20)
+                 color="borough",color_discrete_sequence=["#278C86","#C28B43","#6E8F9B","#91B7A8","#A88D70","#7897B8","#B7A7C9"])
+    fig.update_layout(paper_bgcolor=transparent,plot_bgcolor=transparent,font_color="#344B52",
+                      showlegend=False,xaxis_tickangle=-20, xaxis=dict(showgrid=False), yaxis=dict(showgrid=True, gridcolor="#E7ECEA"))
     st.plotly_chart(fig,use_container_width=True)
 
 st.markdown("---")
@@ -146,4 +199,5 @@ st.download_button("⬇️ Télécharger les données filtrées (CSV)",data=csv,
                    file_name="SMART_ADMIN_FLOW_filtered.csv",mime="text/csv")
 st.markdown("---")
 st.caption("Source : NYC 311 Service Requests · Données préparées et nettoyées dans Google Colab.")
+
 
