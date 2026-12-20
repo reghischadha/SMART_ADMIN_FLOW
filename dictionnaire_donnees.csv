@@ -1,0 +1,11 @@
+﻿Variable,Description,Type,Unit,Role,Missing_before,Missing_after,Missing_percentage_after,Observed_values
+created_date,Date et heure de création de la demande,Date/heure,Date et heure,Utile,0,0,0.0,2026-12-02 09:06:00+00:00 à 2026-12-04 01:52:43+00:00
+closed_date,Date et heure de clôture de la demande,Date/heure,Date et heure,Utile,0,0,0.0,2026-12-02 09:06:33+00:00 à 2026-12-04 02:22:23+00:00
+agency,Code de l'agence responsable,Catégoriel nominal,Code,Utile,0,0,0.0,12 modalités distinctes
+agency_name,Nom complet de l'agence responsable,Catégoriel nominal,Nom,Utile,0,0,0.0,12 modalités distinctes
+complaint_type,Type du problème signalé,Catégoriel nominal,Catégorie,Utile,0,0,0.0,94 modalités distinctes
+descriptor,Détail du problème signalé,Catégoriel nominal,Catégorie,À surveiller,300,0,0.0,301 modalités distinctes
+borough,Arrondissement de New York,Catégoriel nominal,Nom,Utile,0,0,0.0,6 modalités distinctes
+latitude,Coordonnée géographique latitude,Numérique continu,Degrés,À surveiller,179,179,1.79,40.5003 à 40.9098
+longitude,Coordonnée géographique longitude,Numérique continu,Degrés,À surveiller,179,179,1.79,-74.2504 à -73.7022
+processing_hours,Durée entre création et clôture,Numérique continu,Heures,Utile,0,12,0.12,0.0000 à 40.4094

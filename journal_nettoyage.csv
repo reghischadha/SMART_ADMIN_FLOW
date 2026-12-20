@@ -1,0 +1,6 @@
+﻿Probleme,Colonne,Nombre,Decision,Justification
+Lignes dupliquees,Toutes les colonnes,2,Supprimer,Eviter de compter deux fois les memes demandes.
+Valeurs manquantes,descriptor,300,Remplacer par Unknown,Conserver les demandes sans inventer leur description.
+Coordonnees manquantes,latitude et longitude,179,Conserver les valeurs manquantes,Ne pas inventer les coordonnees geographiques.
+Durees negatives,processing_hours,12,Remplacer par NaN,Une duree negative est incoherente.
+Durees egales a zero,processing_hours,603,Conserver,Les dates de creation et de cloture peuvent etre identiques.

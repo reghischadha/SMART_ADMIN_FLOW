@@ -1,0 +1,3 @@
+SMART ADMIN FLOW — Submission package
+Required: final report, notebook, license, data dictionary.
+Included extras: PowerPoint presentation, cleaned dataset, cleaning log, Streamlit dashboard and requirements.
